@@ -125,6 +125,9 @@ function initSiteHeader() {
 
   // 2. Логика бургер-меню для мобилок
   if (burger && mobileMenu) {
+    const preventTouch = (e) => {
+      e.preventDefault();
+    };
 
     const openMenu = () => {
       isMenuOpen = true;
@@ -135,9 +138,12 @@ function initSiteHeader() {
       mobileMenu.classList.add("is-open");
       mobileMenu.setAttribute("aria-hidden", "false");
 
-      // Блокируем скролл страницы
+      // Блокируем скролл страницы и оверскролл на мобильных устройствах
+      document.body.classList.add("menu-is-open");
+      document.documentElement.classList.add("menu-is-open");
       document.body.style.overflow = "hidden";
       document.documentElement.style.overflow = "hidden";
+      mobileMenu.addEventListener("touchmove", preventTouch, { passive: false });
       if (window.lenis) window.lenis.stop();
     };
 
@@ -150,8 +156,11 @@ function initSiteHeader() {
       mobileMenu.setAttribute("aria-hidden", "true");
 
       // Разблокируем скролл страницы
+      document.body.classList.remove("menu-is-open");
+      document.documentElement.classList.remove("menu-is-open");
       document.body.style.overflow = "";
       document.documentElement.style.overflow = "";
+      mobileMenu.removeEventListener("touchmove", preventTouch);
       if (window.lenis) window.lenis.start();
 
       updateHeaderState();
@@ -164,11 +173,6 @@ function initSiteHeader() {
         openMenu();
       }
     });
-
-    const closeBtn = document.querySelector("#mobile-menu-close");
-    if (closeBtn) {
-      closeBtn.addEventListener("click", closeMenu);
-    }
 
     // Закрытие по Escape
     window.addEventListener("keydown", (e) => {
@@ -189,16 +193,22 @@ function initSiteHeader() {
               closeMenu();
             }
 
-            // Плавная прокрутка через Lenis или нативный скролл
-            if (window.lenis) {
-              window.lenis.scrollTo(target, { offset: -70 });
-            } else {
-              const targetPosition = target.getBoundingClientRect().top + window.pageYOffset - 70;
-              window.scrollTo({
-                top: targetPosition,
-                behavior: "smooth"
-              });
-            }
+            // Даем браузеру снять блокировку скролла перед началом анимации перехода
+            requestAnimationFrame(() => {
+              setTimeout(() => {
+                if (window.lenis) {
+                  window.lenis.scrollTo(target, { offset: -70 });
+                } else {
+                  const headerOffset = 70;
+                  const elementPosition = target.getBoundingClientRect().top;
+                  const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+                  window.scrollTo({
+                    top: offsetPosition,
+                    behavior: "smooth"
+                  });
+                }
+              }, 40);
+            });
           }
         }
       });
