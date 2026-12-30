@@ -1,0 +1,229 @@
+/* =========================================================
+   РЕТРО-ТЕЛЕВИЗОР, КОВЁР И ПЕРЕКЛЮЧЕНИЕ КАНАЛОВ
+   ========================================================= */
+
+.tv {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    width: 100%;
+    height: 100%;
+    background-color: var(--color-bg-white, #FFF7E8);
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.tv--active {
+    display: flex;
+    pointer-events: auto;
+}
+
+.tv__carpet {
+    position: absolute;
+    top: -38vw;
+    left: 0;
+    right: 0;
+    margin: 0 auto;
+    z-index: 1;
+    width: min(82vw, 138vh);
+    height: auto;
+    aspect-ratio: 1438 / 1600;
+    transform: rotate(69deg);
+    pointer-events: none;
+    user-select: none;
+}
+
+.tv__stage {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2.2vw;
+    padding-top: 2vw;
+}
+
+/* Телевизор ~55% по высоте на десктопе, считаем через vw для адаптивности */
+.tv__device {
+    position: relative;
+    z-index: 2;
+    width: min(46.8vw, 83.2vh);
+    height: auto;
+    aspect-ratio: 663 / 438;
+    transform-origin: 34.5% 50.65%;
+}
+
+.tv__screen {
+    position: absolute;
+    left: 4%;
+    top: 10.4%;
+    width: 61%;
+    height: 80.5%;
+    z-index: 1;
+    overflow: hidden;
+    background-color: #0b0b0b;
+    border-radius: 6% / 8%;
+}
+
+.tv__video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    opacity: 0;
+}
+
+.tv__video--0 {
+    opacity: 1;
+}
+
+.tv__noise {
+    display: none;
+    position: absolute;
+    inset: -12%;
+    z-index: 4;
+    background-image: url("../../../assets/images/tv-noise.jpg");
+    background-size: 115% 115%;
+    background-position: center;
+    filter: saturate(0) contrast(1.35) brightness(1.05);
+    opacity: 0;
+    pointer-events: none;
+    mix-blend-mode: screen;
+}
+
+.tv__noise--flicker {
+    display: block;
+    animation: tv-static-jitter 0.08s steps(2) infinite;
+}
+
+@keyframes tv-static-jitter {
+    0% {
+        transform: translate(0, 0) scale(1);
+    }
+    25% {
+        transform: translate(-3%, 2%) scale(1.04, -1.04);
+    }
+    50% {
+        transform: translate(2%, -3%) scale(-1.02, 1.02);
+    }
+    75% {
+        transform: translate(-2%, -2%) scale(1.03);
+    }
+    100% {
+        transform: translate(3%, 2%) scale(1);
+    }
+}
+
+.tv__scanlines {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    pointer-events: none;
+    opacity: 0.18;
+    background: repeating-linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0) 0px,
+        rgba(0, 0, 0, 0) 2px,
+        rgba(0, 0, 0, 0.35) 3px,
+        rgba(0, 0, 0, 0.35) 4px
+    );
+}
+
+.tv__frame {
+    position: relative;
+    z-index: 2;
+    display: block;
+    width: 100%;
+    height: auto;
+    filter: saturate(0);
+    pointer-events: none;
+    user-select: none;
+}
+
+/* Горизонтальная ручка переключения каналов поверх верхнего регулятора */
+.tv__knob {
+    position: absolute;
+    left: 85.4%;
+    top: 23.5%;
+    width: 10.2%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    margin-left: -5.1%;
+    margin-top: -5.1%;
+    z-index: 3;
+    transform-origin: 50% 50%;
+    filter: saturate(0);
+    pointer-events: none;
+    user-select: none;
+}
+
+/* Отзеркаленная компактная рука, зажимающая планку ручки (центр захвата на 27.5%, 32.5%) */
+.tv__hand {
+    display: none;
+    position: absolute;
+    left: 85.4%;
+    top: 23.5%;
+    width: 44%;
+    height: auto;
+    aspect-ratio: 1536 / 1024;
+    margin-left: -12.1%;
+    margin-top: -9.53%;
+    z-index: 5;
+    transform-origin: 27.5% 32.5%;
+    pointer-events: none;
+    user-select: none;
+    -webkit-mask-image: linear-gradient(315deg, transparent 3%, #000 24%);
+    mask-image: linear-gradient(315deg, transparent 3%, #000 24%);
+}
+
+.tv__hand--active {
+    display: block;
+}
+
+.tv__caption {
+    position: relative;
+    z-index: 3;
+    width: min(56vw, 820px);
+    text-align: center;
+}
+
+.tv__text {
+    font-family: var(--font-body);
+    font-size: clamp(16px, 1.42vw, 26px);
+    line-height: 1.18;
+    color: var(--color-fg-white-accent, #9B632B);
+}
+
+@media (max-width: 650px) {
+    .tv__carpet {
+        top: -36vw;
+        width: 136vw;
+    }
+
+    .tv__stage {
+        gap: 6vw;
+        padding-top: 8vw;
+    }
+
+    .tv__device {
+        width: 90vw;
+    }
+
+    .tv__caption {
+        width: 88vw;
+    }
+
+    .tv__text {
+        font-size: clamp(14px, 3.9vw, 19px);
+        line-height: 1.22;
+    }
+}

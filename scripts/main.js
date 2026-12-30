@@ -16,7 +16,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 ScrollTrigger.config({
   ignoreMobileResize: true, // Игнорировать скачки адресной строки
-  autoRefreshEvents: "visibilitychange,DOMContentLoaded,load" // Не делать лишних refresh при скролле
+  autoRefreshEvents: "DOMContentLoaded,load" // Не перезагружаем триггеры при возврате на вкладку
 });
 
 // ==========================================
@@ -248,24 +248,27 @@ function startApplication() {
     lenis?.start();
   }
 
-  const runSafe = (fn) => {
-    try { if (typeof fn === 'function') fn(); } catch (e) { console.warn(e); }
+  const runSafe = (fnName) => {
+    try {
+      const fn = window[fnName];
+      if (typeof fn === 'function') fn();
+    } catch (e) { console.warn(e); }
   };
 
   // Запуск секций
-  runSafe(initHero);
-  runSafe(initHistory);
-  runSafe(initSymbols);
-  runSafe(initDances);
-  runSafe(initCostumes);
-  runSafe(initDirector);
-  runSafe(initEnsemble);
-  runSafe(initDevelopers);
-  runSafe(initDecorations);
-  runSafe(initContacts);
-  runSafe(initSiteHeader);
+  runSafe('initHero');
+  runSafe('initHistory');
+  runSafe('initSymbols');
+  runSafe('initDances');
+  runSafe('initCostumes');
+  runSafe('initDirector');
+  runSafe('initEnsemble');
+  runSafe('initDevelopers');
+  runSafe('initDecorations');
+  runSafe('initContacts');
+  runSafe('initSiteHeader');
 
-  runSafe(initTextAnimations);
+  runSafe('initTextAnimations');
 
   // Гарантированная калибровка ScrollTrigger и Lenis
   const refreshAll = () => {

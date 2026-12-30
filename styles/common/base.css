@@ -1,4 +1,4 @@
-:root {
+﻿:root {
     --color-bg-footer: #373737;
     --color-bg-cherry: #983B58;
     --color-bg-green: #6A814E;
@@ -52,7 +52,7 @@ html {
     background-color: var(--color-bg-white);
     -ms-overflow-style: none;
     scrollbar-width: none;
-    overflow-y: overlay;
+    overflow-y: auto;
     overflow-x: hidden;
 }
 
@@ -67,7 +67,7 @@ section {
     width: 100%;
 }
 
-/* Аппаратное ускорение скролл-анимаций (GPU layers) */
+/* РђРїРїР°СЂР°С‚РЅРѕРµ СѓСЃРєРѕСЂРµРЅРёРµ СЃРєСЂРѕР»Р»-Р°РЅРёРјР°С†РёР№ (GPU layers) */
 .history__image,
 .history__decoration--ishhanac-1,
 .history__decoration--ishhanac-2,
@@ -132,36 +132,11 @@ section {
     z-index: 9999;
     opacity: 0.12;
 
-    background-image: url("../assets/images/noise-slow.gif");
-    transform: translateZ(0);
-    will-change: transform;
-    backface-visibility: hidden;
+    background-image: url("../../assets/images/noise-slow.gif");
     background-repeat: repeat;
     background-size: 120px;
 }
 
-.rights__block {
-    margin-left: 4vw;
-    position: absolute;
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    gap: 1vw;
-    left: 0;
-    top: 50%;
-    transform: translateY(-50%);
-}
-
-.rights__text {
-    color: white;
-    font-size: 1vw;
-    font-family: var(--font-body);
-}
-
-.github__link>img {
-    width: 4vw;
-    height: auto;
-}
 
 /* =========================================================
    PRELOADER (INFINITE LOGO LOOP & PROGRESS)
@@ -196,13 +171,13 @@ section {
 }
 
 
-/* Когда сайт готов — плавная плотная заливка */
+/* РљРѕРіРґР° СЃР°Р№С‚ РіРѕС‚РѕРІ вЂ” РїР»Р°РІРЅР°СЏ РїР»РѕС‚РЅР°СЏ Р·Р°Р»РёРІРєР° */
 .preloader.filled .preloader-logo-svg path,
 .preloader.filled .preloader-logo-svg circle {
     fill-opacity: 1 !important;
 }
 
-/* Базовый стиль штрихов орнамента */
+/* Р‘Р°Р·РѕРІС‹Р№ СЃС‚РёР»СЊ С€С‚СЂРёС…РѕРІ РѕСЂРЅР°РјРµРЅС‚Р° */
 .preloader-logo-svg path,
 .preloader-logo-svg circle {
     stroke: #6E5139 !important;
@@ -265,7 +240,7 @@ section {
     }
 
     .grain-overlay {
-        background-image: url("../assets/images/noise-slow.gif");
+        background-image: url("../../assets/images/noise-slow.gif");
         background-size: 75px;
         opacity: 0.09 !important;
     }

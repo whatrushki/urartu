@@ -1,0 +1,78 @@
+.developers__footer {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    background-color: var(--color-bg-footer);
+    padding: 1.5vw 2vw;
+    min-height: 5vw;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    object-fit: contain;
+}
+
+.rights__block {
+    margin-left: 4vw;
+    position: absolute;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 1vw;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.rights__text {
+    color: white;
+    font-size: 1vw;
+    font-family: var(--font-body);
+}
+
+.github__link>img {
+    width: 4vw;
+    height: auto;
+}
+
+.developers__icons {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 1vw;
+}
+
+.developers__footer--x {
+    height: 0.9vw;
+    width: auto;
+    margin-bottom: 0.4vw;
+}
+
+.developers__footer-link {
+    color: rgba(0, 255, 255, 0);
+    text-decoration: none;
+}
+
+.developers__footer-icon {
+    height: 3.5vw;
+    width: auto;
+}
+
+@media (max-width: 650px) {
+    .developers__footer {
+        min-height: 14vw;
+        padding: 3vw 4vw;
+    }
+
+    .rights__text {
+        font-size: 2.8vw;
+    }
+
+    .github__link>img {
+        width: 8vw;
+    }
+
+    .developers__footer-icon {
+        height: 5vw;
+    }
+}
